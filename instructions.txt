@@ -1,0 +1,58 @@
+EMAIL SPAM DETECTION PROJECT – RUN INSTRUCTIONS
+==============================================
+
+1. REQUIREMENTS
+---------------
+- Python 3.8 or above
+- pip installed
+
+2. CREATE VIRTUAL ENVIRONMENT
+-----------------------------
+python -m venv venv
+
+Activate:
+Windows:
+venv\Scripts\activate
+
+Linux / Mac:
+source venv/bin/activate
+
+3. INSTALL DEPENDENCIES
+-----------------------
+pip install -r requirements.txt
+
+4. DOWNLOAD NLTK DATA (ONE TIME)
+--------------------------------
+python
+
+>>> import nltk
+>>> nltk.download("stopwords")
+>>> nltk.download("wordnet")
+>>> exit()
+
+5. TRAIN THE MODEL
+------------------
+Run the main pipeline:
+
+python main.py
+
+This will:
+- Load the dataset
+- Preprocess text
+- Train spam classifier
+- Save trained model as spam_model.joblib
+
+6. RUN STREAMLIT APP
+--------------------
+streamlit run app.py
+
+7. USE THE APP
+--------------
+- Paste an email message into the text box
+- Click "Check Spam"
+- App will classify the email as Spam or Ham
+
+NOTES
+-----
+- Ensure spam_model.joblib exists before running Streamlit
+- If not, run `python main.py` again
